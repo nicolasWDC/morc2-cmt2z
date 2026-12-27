@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.key
+*.pem
+*.log
+private/
+scratch/
+raw/
+*.xtc*
+*.trr
+*.cpt
+*.zip
+*.tar*
+.DS_Store
