@@ -10,6 +10,13 @@ This repository supports offline replication and falsification of hypotheses abo
 4. Include the dataset accession or DOI, genotype, species, cell type, experimental unit, control, direction, effect size, uncertainty, limitations and a falsifying observation in the proposed change. Report negative results too.
 5. Rerun tests, review every changed file and summarize the differences. Regenerate reference CSVs only when the change is intended. Do not silently relax regression tests.
 
+## Molecular analyses
+
+- Start with `molecular/README.md` and `molecular/catalog.csv`. Use `python3 molecular/explore.py list KEYWORD` to locate a series and `python3 molecular/explore.py verify KEYWORD` to verify its published files. Omit the keyword for a complete checkout.
+- For site 252 run `python3 molecular/explore.py contacts` or, with NumPy, `python3 molecular/recompute.py`. Use the common interval and preserve the A/B labels. Treat trajectories as the experimental units. Report each start separately.
+- Separate historical endpoints, incomplete runs, new seeds and independent starting structures. Compare the same observation window. For biased trajectories account for the sampling scheme. Use only paired complete cycles for Weighted Ensemble.
+- Keep the published archive immutable during analysis. Place new outputs under scratch/ and document paths, checksums, units and selection criteria. Never infer missing solvent or resume jobs from reduced coordinates.
+
 ## Independent work items
 
 - **A · Estradiol**. Test batch sensitivity and cell composition in GSE187877. Analyze CAMKK2, PRKAA1/2, PPARGC1A and the ARMCX1/SNPH ratio separately. Require protein or activity data for kinase claims.

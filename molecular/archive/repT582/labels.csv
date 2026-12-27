@@ -1,0 +1,9 @@
+file,directive
+energy.xvg,"xaxis  label ""Time (ps)"""
+energy.xvg,"yaxis  label ""(kJ/mol), (K), (bar), (nm), (kg/m^3)"""
+energy.xvg,"s0 legend ""Potential"""
+energy.xvg,"s1 legend ""Temperature"""
+energy.xvg,"s2 legend ""Pressure"""
+energy.xvg,"s3 legend ""Box-X"""
+energy.xvg,"s4 legend ""Box-Z"""
+energy.xvg,"s5 legend ""Density"""

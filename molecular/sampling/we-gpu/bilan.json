@@ -1,0 +1,58 @@
+[
+  {
+    "system": "RW",
+    "arm": "we",
+    "cycle": 8,
+    "first_ps": null,
+    "arrival_weight": 0.0,
+    "observed_families": 0,
+    "occupied_endpoints": 4,
+    "splits": 5,
+    "weighted_target_fraction": 0.0,
+    "aggregate_ps": 2240,
+    "mdrun_s": 3071.969256884,
+    "segment_s": 3100.790728833004
+  },
+  {
+    "system": "RW",
+    "arm": "direct",
+    "cycle": 8,
+    "first_ps": null,
+    "arrival_weight": 0.0,
+    "observed_families": 0,
+    "occupied_endpoints": 4,
+    "splits": 0,
+    "weighted_target_fraction": 0.0,
+    "aggregate_ps": 2240,
+    "mdrun_s": 3089.4872533230036,
+    "segment_s": 3118.3018139669994
+  },
+  {
+    "system": "WT",
+    "arm": "we",
+    "cycle": 8,
+    "first_ps": null,
+    "arrival_weight": 0.0,
+    "observed_families": 0,
+    "occupied_endpoints": 1,
+    "splits": 0,
+    "weighted_target_fraction": 0.0,
+    "aggregate_ps": 2240,
+    "mdrun_s": 3073.661555201001,
+    "segment_s": 3102.4688284440026
+  },
+  {
+    "system": "WT",
+    "arm": "direct",
+    "cycle": 8,
+    "first_ps": null,
+    "arrival_weight": 0.0,
+    "observed_families": 0,
+    "occupied_endpoints": 1,
+    "splits": 0,
+    "weighted_target_fraction": 0.0,
+    "aggregate_ps": 2240,
+    "mdrun_s": 3076.6110553249964,
+    "segment_s": 3105.4236102790037
+  }
+]
