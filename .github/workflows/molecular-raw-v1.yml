@@ -10,7 +10,7 @@ concurrency:
 jobs:
   publish:
     if: github.repository == 'nicolasWDC/morc2-cmt2z' && github.ref == 'refs/heads/molecular-raw-v1-publish'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - name: Assemble verified raw data and test public downloads
@@ -21,5 +21,5 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/contents/.release/runner.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > runner.py
           gh api "repos/$GITHUB_REPOSITORY/contents/.release/upload.json?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > upload.json
           echo '7e77b4fa47e3dfe6f3ed84093822aca77e917604763ea3bb59906f889cc1229b  runner.py' | sha256sum --check
-          echo 'f1acaf7203dd68a311623ed420f0a28522aef4e7d723f9dd4f4614332a56cb2a  upload.json' | sha256sum --check
+          echo 'cb014723277e96f1f8fc333c3d599893b81633600d0cc83919c1270f69f00142  upload.json' | sha256sum --check
           python3 -IB runner.py
