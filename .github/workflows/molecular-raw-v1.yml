@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: molecular-raw-v1
+  group: molecular-raw-segments-v1
   cancel-in-progress: false
 jobs:
   publish:
@@ -21,5 +21,5 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/contents/.release/runner.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > runner.py
           gh api "repos/$GITHUB_REPOSITORY/contents/.release/upload.json?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > upload.json
           echo '7e77b4fa47e3dfe6f3ed84093822aca77e917604763ea3bb59906f889cc1229b  runner.py' | sha256sum --check
-          echo 'cb014723277e96f1f8fc333c3d599893b81633600d0cc83919c1270f69f00142  upload.json' | sha256sum --check
+          echo '16a557b04d3ae9213f248739c3b68803f33886dba74b250652cc7dd946ca1901  upload.json' | sha256sum --check
           python3 -IB runner.py
