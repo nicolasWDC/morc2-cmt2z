@@ -1,0 +1,44 @@
+{
+  "release": 504438833,
+  "tag": "molecular-raw-v1",
+  "base": "30bd542b05a2c0d054a95ef814ff33196772d936",
+  "publish": false,
+  "files": [
+    {
+      "name": "WT-solute.gro",
+      "bytes": 1533567,
+      "sha256": "8bc55d8825b4b8aff70e7d0fffddb159d87576da7509edc9863ba5fa5d27b973",
+      "parts": [
+        {
+          "oid": "c011a5b425da42277969d9a0c6ca883e47f95f1e",
+          "bytes": 1533567,
+          "sha256": "8bc55d8825b4b8aff70e7d0fffddb159d87576da7509edc9863ba5fa5d27b973"
+        }
+      ]
+    },
+    {
+      "name": "RW-solute.gro",
+      "bytes": 1533567,
+      "sha256": "191c6467a44af8b25c9ae008910fff0bb6c91d14b667d8c65c29211b10e1a5bc",
+      "parts": [
+        {
+          "oid": "69b8c926bcc714a77a25f3a7c5f6d463939f8a07",
+          "bytes": 1533567,
+          "sha256": "191c6467a44af8b25c9ae008910fff0bb6c91d14b667d8c65c29211b10e1a5bc"
+        }
+      ]
+    },
+    {
+      "name": "fetch_morc2.py",
+      "bytes": 3281,
+      "sha256": "745a77970d3ce66a7a12a8ff8cc84632a2e26d2ddae67a36fe17e8943098f729",
+      "parts": [
+        {
+          "oid": "c70cc71112318be829df76180e72fc7b2b5ea0f8",
+          "bytes": 3281,
+          "sha256": "745a77970d3ce66a7a12a8ff8cc84632a2e26d2ddae67a36fe17e8943098f729"
+        }
+      ]
+    }
+  ]
+}

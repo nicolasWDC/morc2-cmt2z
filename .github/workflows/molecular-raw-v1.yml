@@ -3,14 +3,23 @@ on:
   push:
     branches: [molecular-raw-v1-publish]
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: molecular-raw-v1
+  cancel-in-progress: false
 jobs:
-  verify-source:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
+  publish:
+    if: github.repository == 'nicolasWDC/morc2-cmt2z' && github.ref == 'refs/heads/molecular-raw-v1-publish'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
     steps:
-      - name: Check public download of the source catalog
+      - name: Assemble verified raw data and test public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          curl -q --proto '=https' -fsS https://raw.githubusercontent.com/nicolasWDC/morc2-cmt2z/30bd542b05a2c0d054a95ef814ff33196772d936/molecular/catalog.csv -o catalog.csv
-          echo '62158fafd80923be78e4cfed82702f4f2d85b9717ae7babff664d250ef734971  catalog.csv' | sha256sum --check
+          gh api "repos/$GITHUB_REPOSITORY/contents/.release/runner.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > runner.py
+          gh api "repos/$GITHUB_REPOSITORY/contents/.release/upload.json?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > upload.json
+          echo '7e77b4fa47e3dfe6f3ed84093822aca77e917604763ea3bb59906f889cc1229b  runner.py' | sha256sum --check
+          echo 'f1acaf7203dd68a311623ed420f0a28522aef4e7d723f9dd4f4614332a56cb2a  upload.json' | sha256sum --check
+          python3 -IB runner.py
