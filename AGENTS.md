@@ -12,10 +12,28 @@ This repository supports offline replication and falsification of hypotheses abo
 
 ## Molecular analyses
 
-- Start with `molecular/README.md` and `molecular/catalog.csv`. Use `python3 molecular/explore.py list KEYWORD` to locate a series and `python3 molecular/explore.py verify KEYWORD` to verify its published files. Omit the keyword for a complete checkout.
-- For site 252 run `python3 molecular/explore.py contacts` or, with NumPy, `python3 molecular/recompute.py`. Use the common interval and preserve the A/B labels. Treat trajectories as the experimental units. Report each start separately.
-- Separate historical endpoints, incomplete runs, new seeds and independent starting structures. Compare the same observation window. For biased trajectories account for the sampling scheme. Use only paired complete cycles for Weighted Ensemble.
-- Keep the published archive immutable during analysis. Place new outputs under scratch/ and document paths, checksums, units and selection criteria. Never infer missing solvent or resume jobs from reduced coordinates.
+### Choose the smallest sufficient input
+
+Start with the [simulation guide](molecular/README.md) and [catalog](molecular/catalog.csv). Run commands from the repository root with Python 3.10+. Record `git rev-parse HEAD`. A clone includes the analysis files. Release assets require a separate download.
+
+- For an offline smoke test run `python3 molecular/explore.py verify common_blocks.csv` and `python3 molecular/explore.py contacts`. Use `python3 molecular/explore.py list KEYWORD` to find paths, then `python3 molecular/explore.py verify KEYWORD` to check the matching files. Omit the keyword in a full checkout to verify all 848 catalog entries. This check covers Git files only.
+- For site 252 use `python3 molecular/recompute.py` with NumPy. Read `molecular/replicas/continuite.csv` before comparing the nine joined `*-site.npz` series. Use the matching atom map and periodic box. Compare the same chain in WT and mutant over [2100, 20500) ps. Report each start separately, including the unmutated partner. The NPZ coordinates use pm, the box uses nm and the contact thresholds in the guide use Å.
+- For all solute atoms at 7 ps intervals use [WT and RW](README.md#trajectoires-de-100-ns). For original campaign segments use [the eight ZIPs](README.md#huit-archives-de-segments). For other analyses, including phosphoserines, hydration, QM/MM and TICA, consult the guide for the actual selections, observables and coverage.
+
+### Retrieve and validate release assets
+
+Use the linked README blocks to download and SHA-256 check the Python utilities before executing them. No token is required. Keep one writer per destination. Share verified inputs read-only across agents and write each analysis under its own `scratch/<question>/`. The two releases together need about 6 GB free before unpacking.
+
+| Target | Command after utility verification | Acceptance check |
+|---|---|---|
+| [100 ns](https://github.com/nicolasWDC/morc2-cmt2z/releases/tag/molecular-raw-v1) | `python3 raw/restore_morc2.py --out raw/100ns` | Five parts per XTC, two matching GRO files, final SHA-256 values in [inputs.csv](molecular/replicas/energies/inputs.csv) |
+| [Segments](https://github.com/nicolasWDC/morc2-cmt2z/releases/tag/molecular-raw-segments-v1) | `python3 raw/fetch_morc2.py --tag molecular-raw-segments-v1 --out raw/segments` | Eight ZIPs checked against the release's `SHA256SUMS`, 1,141 XTC entries across their `frames.csv` files for a full download |
+
+1. For a single 100 ns trajectory append `--only WT` or `--only RW`. Retry the same command after interruption. Check an existing download with `--offline`. Pair each XTC with its own `*-solute.gro`. Expect 34,078 atoms and 14,286 frames from 0 to 99,995 ps. RW carries W252 on A. The 73-frame samples and site selections overlap these runs. Never infer missing water or free ions. Use the GRO for atom order. Restart files and force-field definitions are separate inputs.
+2. For ZIPs always pass the segments tag. Use `--list` to inspect names or append selected ZIP names. Keep archives separate. Read each `frames.csv` inside its ZIP. Check `xtc`, `bytes`, `xtc_sha256`, `atoms`, `frames`, `first_ps` and `last_ps`. The `source_tgz_sha256` identifies the parent archive. Stop on a mismatch and report the affected file.
+3. Match segments to the campaign and job in `molecular/archive/<campaign>/segments.csv` where available. Map `paired-OXCL.zip` to `paired_OXCL/` and separate protein from membrane jobs. Use the correct atom selection. Check time order, gaps and duplicate boundary frames before joining pieces of the same start. Record discarded frames. The seven 150-atom series in `initial-replicas.zip` precede restarts. Use the nine NPZ series for the common window.
+4. Keep historical runs, new seeds and distinct starting structures separate. Frames and chains within a run are correlated. Separate heating, free and biased stages. For `WE.zip` retain walker ancestry and weights, compare only complete paired cycles 0–7 against direct dynamics, and never concatenate walkers as a single trajectory.
+5. Report the release tag, asset and member names, checksums, units, window, chain, selection, missing data and per-start results. Preserve original files. Keep downloads, extracted data and derived working files out of commits. Never resume simulations from reduced coordinates.
 
 ## Independent work items
 
